@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.dronex.fpv",
+  "appName": "DroneX",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
