@@ -1,0 +1,39 @@
+
+name: DroneX Notifications
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+jobs:
+  send-notification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send DroneX notification
+        env:
+          ONESIGNAL_APP_ID: 92bc0221-ce4a-47a2-a013-0c211486ed1d
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          HOUR=$(date -u +%H)
+
+          MESSAGES=(
+            "Требуются дегустаторы майонеза в тыловые войска (не штурм)"
+            "Фронт требует бойцов!"
+            "Фронт тебя заждался"
+            "Без тебя никак!"
+          )
+
+          INDEX=$((10#$HOUR % ${#MESSAGES[@]}))
+          MESSAGE="${MESSAGES[$INDEX]}"
+
+          curl --fail-with-body --request POST \
+            --url "https://api.onesignal.com/notifications" \
+            --header "Authorization: Key ${ONESIGNAL_API_KEY}" \
+            --header "Content-Type: application/json" \
+            --data "$(jq -n \
+              --arg app_id "$ONESIGNAL_APP_ID" \
+              --arg message "$MESSAGE" \
+              '{app_id:$app_id, included_segments:["Total Subscriptions"], contents:{en:$message,ru:$message}}')"
+              
