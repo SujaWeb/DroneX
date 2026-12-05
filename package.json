@@ -1,0 +1,28 @@
+{
+  "name": "dronex-fpv",
+  "version": "1.0.0",
+  "description": "DroneX FPV simulator",
+  "main": "main.js",
+  "author": "DroneX",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.dronex.fpv",
+    "productName": "DroneX",
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": ["portable"],
+      "artifactName": "DroneX-Windows-${arch}.${ext}"
+    }
+  }
+}
