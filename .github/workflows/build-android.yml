@@ -31,11 +31,16 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
 
-      - name: Generate app icons
-        run: npx capacitor-assets generate --iconBackgroundColor '#151c18' --iconBackgroundColorDark '#0d1210'
+      - name: Prepare icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Generate app icons
+        run: npx capacitor-assets generate --android
 
       - name: Sync Android
         run: npx cap sync android
