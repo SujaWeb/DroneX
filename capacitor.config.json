@@ -1,6 +1,10 @@
-
 {
   "appId": "com.dronex.fpv",
   "appName": "DroneX",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "ScreenOrientation": {
+      "orientation": "landscape"
+    }
+  }
 }
