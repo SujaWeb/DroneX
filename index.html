@@ -135,6 +135,23 @@ body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 .rb button{flex:1;height:46px;border-radius:3px;border:1px solid var(--line);background:#1d2822;font-weight:600;font-size:15px}
 .rb button.p{background:var(--ac);color:#1a1205;border:0}
 </style>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+        appId: "92bc0221-ce4a-47a2-a013-0c211486ed1d",
+        safari_web_id: "web.onesignal.auto.64337d6b-67cd-4296-b41c-d41bc6b4a874",
+        serviceWorkerPath: "/DroneX/OneSignalSDKWorker.js",
+        serviceWorkerParam: {
+            scope: "/DroneX/"
+        },
+        notifyButton: {
+            enable: true
+        }
+    });
+});
+                       </script>
 </head>
 <body>
 <canvas id="c"></canvas>
