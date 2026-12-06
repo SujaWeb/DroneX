@@ -45,6 +45,28 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
+      - name: Set landscape orientation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          content = path.read_text()
+
+          content, count = re.subn(
+              r'<activity\b',
+              '<activity android:screenOrientation="landscape"',
+              content,
+              count=1
+          )
+
+          if count != 1:
+              raise RuntimeError("Activity not found in AndroidManifest.xml")
+
+          path.write_text(content)
+          PY
+
       - name: Build APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
